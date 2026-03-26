@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background</title>
+    <style>
+        #color-box{
+            width: 100vh;
+            height: 160px;
+            border: 5px solid black;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div id="color-box">
+        <span id="color-label"></span>
+    </div>
+
+    <div id="btn-container"></div>
+
+    <script>
+        //Background Assignment
+        //Desired Colors - Red, Orange, Brown, Yellow, Green, Pink
+
+        //Create a button
+        let box = document.getElementById("color-box");
+        let label = document.getElementById("color-label");
+        let container = document.getElementById('btn-container');
+
+        //Create an aray of objects
+        const colors = [
+            {Name: "Red", bg:"#9C2007"},
+            {Name: "Pink", bg:"#FFA98A"},
+            {Name: "Orange", bg:"#FFD28A"},
+            {Name: "Yellow", bg:"#FFF98A"},
+            {Name: "Green", bg:"#ABFA8F"},
+            {Name: "Brown", bg:"#89551A"},
+        ];
+
+        //Loop colors and create almost button having name of colors
+
+        function makeColors(colors){
+            function handler(){
+                box.style.background = colors.bg;
+                label.textContent = colors.Name;
+            }
+            return handler;
+        }
+
+        for(let i = 0; i < colors.length; i++){
+            const btn = document.createElement('button');
+            btn.textContent = colors[i].Name;
+            btn.onclick = makeColors(colors[i]);
+            container.appendChild(btn);
+        }
+    </script>
+</body>
+</html>
